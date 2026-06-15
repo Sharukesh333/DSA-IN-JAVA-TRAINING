@@ -1,0 +1,49 @@
+// class Solution {
+//     public int zoknapsack(int[] val,int[] wt,int w,int n){
+//         if(w==0||n==0)
+//             return 0;
+//         int taken=0;
+//         if(wt[n-1]<=w)
+//             taken=val[n-1]+zoknapsack(val,wt,w-wt[n-1],n-1);
+//         int notTaken=zoknapsack(val,wt,w,n-1);
+//         return Math.max(taken,notTaken);
+//     }
+//     public int knapsack(int W, int val[], int wt[]) {
+//         // code here
+//         return zoknapsack(val,wt,W,val.length);
+//     }
+// }
+
+
+class Solution {
+
+    public int helper(int[] val, int[] wt, int w, int n, int[][] dp) {
+        if (w == 0 || n == 0) {
+            return 0;
+        }
+
+        if (dp[n][w] != -1) {
+            return dp[n][w];
+        }
+
+        int taken = 0;
+        if (wt[n - 1] <= w) {
+            taken = val[n - 1] + helper(val, wt, w - wt[n - 1], n - 1, dp);
+        }
+
+        int notTaken = helper(val, wt, w, n - 1, dp);
+
+        return dp[n][w] = Math.max(taken, notTaken);
+    }
+
+    public int knapsack(int W, int val[], int wt[]) {
+        int n = val.length;
+        int[][] dp = new int[n + 1][W + 1];
+
+        for (int i = 0; i <= n; i++) {
+            Arrays.fill(dp[i], -1);
+        }
+
+        return helper(val, wt, W, n, dp);
+    }
+}
